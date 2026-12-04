@@ -47,6 +47,27 @@
     });
   });
 
+  // Live-Serverstatus (Java; Bedrock kann später über data-bedrock ergänzt werden)
+  var st = document.querySelector('[data-mc-status]');
+  if (st && st.getAttribute('data-java')) {
+    var dot = document.querySelector('[data-mc-dot]');
+    var show = function (txt, on) { st.textContent = txt; if (dot) dot.style.background = on ? '#3E8A3A' : '#B3261E'; };
+    var load = function () {
+      fetch('https://api.mcsrvstat.us/3/' + encodeURIComponent(st.getAttribute('data-java')))
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d && d.online && d.players) {
+            var ver = (d.version || '').replace(/§./g, '').trim();
+            var tpl = ver ? st.getAttribute('data-on') : st.getAttribute('data-on-nover');
+            show(tpl.replace('{on}', d.players.online).replace('{max}', d.players.max).replace('{ver}', ver), true);
+          } else { show(st.getAttribute('data-off'), false); }
+        })
+        .catch(function () { show(st.getAttribute('data-off'), false); });
+    };
+    load();
+    setInterval(load, 60000);
+  }
+
   var code = document.getElementById('creator-code');
   if (code) {
     try { code.value = localStorage.getItem('velmoria-creator-code') || ''; } catch (e) {}
