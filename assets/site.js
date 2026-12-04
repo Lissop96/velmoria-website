@@ -57,7 +57,7 @@
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (d && d.online && d.players) {
-            var ver = (d.version || '').replace(/§./g, '').trim();
+            var ver = st.getAttribute('data-ver') || (d.version || '').replace(/§./g, '').trim();
             var tpl = ver ? st.getAttribute('data-on') : st.getAttribute('data-on-nover');
             show(tpl.replace('{on}', d.players.online).replace('{max}', d.players.max).replace('{ver}', ver), true);
           } else { show(st.getAttribute('data-off'), false); }
