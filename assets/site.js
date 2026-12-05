@@ -224,6 +224,49 @@
     });
   }
 
+  /* Passwort vergessen */
+  var ff = document.getElementById('forgot-form');
+  if (ff) {
+    var fbtn = ff.querySelector('[data-submit]');
+    ff.addEventListener('submit', function (ev) {
+      ev.preventDefault(); msg(ff, '');
+      var em = ff.querySelector('#email').value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg(ff, T.err_email); return; }
+      busy(fbtn, true, T.btn_send);
+      api('request-password-reset', { email: em }).then(function (r) {
+        busy(fbtn, false, T.btn_send);
+        if (r.status === 0) { msg(ff, T.err_offline); return; }
+        msg(ff, T.forgot_done, true);
+      });
+    });
+  }
+
+  /* Neues Passwort setzen */
+  var pf = document.getElementById('reset-form');
+  if (pf) {
+    var ptok = new URLSearchParams(location.search).get('token') || '';
+    var pbtn = pf.querySelector('[data-submit]');
+    if (!ptok) { msg(pf, T.reset_fail); pbtn.disabled = true; pbtn.style.opacity = '.5'; }
+    pf.addEventListener('submit', function (ev) {
+      ev.preventDefault(); msg(pf, '');
+      var p1 = pf.querySelector('#password').value, p2 = pf.querySelector('#password2').value;
+      if (p1.length < 8) { msg(pf, T.err_pw); return; }
+      if (p1 !== p2) { msg(pf, T.err_pw2); return; }
+      busy(pbtn, true, T.btn_save_pw);
+      api('confirm-password-reset', { token: ptok, password: p1, passwordConfirm: p2 }).then(function (r) {
+        busy(pbtn, false, T.btn_save_pw);
+        if (r.ok) {
+          clear(); auth = null; showState();
+          msg(pf, T.reset_ok, true);
+          pf.querySelectorAll('input, [data-submit]').forEach(function (e) { e.hidden = true; e.closest('div') && e.type !== 'submit' && (e.closest('div').hidden = true); });
+          document.querySelectorAll('[data-reset-login]').forEach(function (e) { e.hidden = false; });
+          return;
+        }
+        msg(pf, r.status === 0 ? T.err_offline : T.reset_fail);
+      });
+    });
+  }
+
   /* E-Mail bestätigen */
   if (page === 'verify') {
     var tok = new URLSearchParams(location.search).get('token') || '';
