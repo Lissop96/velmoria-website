@@ -109,6 +109,7 @@
     document.querySelectorAll('[data-auth="out"]').forEach(function (e) { e.hidden = !!auth; });
   }
   showState();
+  if (auth) fillUser();
   if (auth) {
     api('auth-refresh', {}, auth.token).then(function (r) {
       if (r.ok && r.data && r.data.token) { auth = { token: r.data.token, record: r.data.record }; set(auth); fillUser(); }
@@ -132,6 +133,37 @@
     var rec = auth.record || {};
     document.querySelectorAll('[data-user-mc]').forEach(function (e) { e.textContent = rec.minecraft_name || ''; });
     document.querySelectorAll('[data-user-email]').forEach(function (e) { e.textContent = rec.email || ''; });
+    renderRank(rec);
+  }
+  function renderRank(rec) {
+    var COL = { 'Knappe': ['#B87333', '#FFFDF7'], 'Ritter': ['#7D8B9C', '#FFFDF7'], 'Baron': ['#3E8A3A', '#FFFDF7'], 'Herzog': ['#9E1B1F', '#FFFDF7'], 'König': ['#E3A21A', '#2B1D05'] };
+    var ku = rec.king_until ? new Date(String(rec.king_until).replace(' ', 'T')) : null;
+    var king = ku && !isNaN(ku) && ku > new Date();
+    var r = king ? 'König' : (COL[rec.rank] ? rec.rank : '');
+    var c = COL[r] || ['#B8B2A0', '#3B3A4A'];
+    var lang = document.documentElement.lang;
+    document.querySelectorAll('[data-rank-card]').forEach(function (card) {
+      var bs = card.matches('[data-rc-border]') ? [card] : [];
+      card.querySelectorAll('[data-rc-border]').forEach(function (b) { bs.push(b); });
+      bs.forEach(function (b) { b.style.borderColor = c[0]; });
+      var img = card.querySelector('[data-rc-head]');
+      if (img && rec.minecraft_name) {
+        img.onload = function () { img.hidden = false; };
+        img.onerror = function () { img.hidden = true; };
+        img.src = 'https://mc-heads.net/avatar/' + encodeURIComponent(rec.minecraft_name) + '/128';
+      }
+      var chip = card.querySelector('[data-rc-chip]');
+      chip.textContent = r ? r.toUpperCase() : card.getAttribute('data-none');
+      chip.style.background = r ? c[0] : '#EFE7D6'; chip.style.color = r ? c[1] : '#5C5A66';
+      var sub = card.querySelector('[data-rc-sub]');
+      sub.textContent = king ? card.getAttribute('data-until').replace('{d}', ku.toLocaleDateString({ de: 'de-CH', en: 'en-GB', it: 'it-CH' }[lang] || 'de-CH', { day: '2-digit', month: '2-digit', year: 'numeric' })) : (r ? card.getAttribute('data-perm') : '');
+      var cta = card.querySelector('[data-rc-cta]');
+      if (cta) {
+        cta.href = card.getAttribute('data-shop');
+        cta.textContent = !r ? card.getAttribute('data-get') : r === 'Herzog' ? card.getAttribute('data-get-king') : card.getAttribute('data-upgrade');
+        cta.hidden = king;
+      }
+    });
   }
   function guard() { if (page === 'area' && !auth) location.replace(T.login); }
 
