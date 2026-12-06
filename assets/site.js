@@ -275,3 +275,153 @@
     if (!tok) done(false); else api('confirm-verification', { token: tok }).then(function (r) { done(r.ok); });
   }
 })();
+
+/* ---------- Velmoria Warenkorb (Tebex Headless) ---------- */
+(function () {
+  var TOKEN = '15hmn-0ff095e6dc700ae4ba62c459c970ee06e7c634c8';
+  var HL = 'https://headless.tebex.io/api';
+  var KEY = 'velmoria-cart';
+  var CAT = { '7859644': ['Knappe', 8.5, null, '#B87333'], '7859645': ['Ritter', 17.9, null, '#7D8B9C'], '7859646': ['Baron', 28.8, null, '#3E8A3A'], '7859647': ['Herzog', 46.7, null, '#9E1B1F'], '7859651': ['König', 9.9, 'm1', '#E3A21A'], '7859653': ['König', 23.99, 'm3', '#E3A21A'], '7859654': ['König', 41.99, 'm6', '#E3A21A'], '7859655': ['König', 50.99, 'y1', '#E3A21A'] };
+  function load() { try { var c = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(c) ? c.filter(function (id) { return CAT[id]; }) : []; } catch (e) { return []; } }
+  function save(c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} badge(); }
+  function badge() {
+    var n = load().length;
+    document.querySelectorAll('[data-cart-count]').forEach(function (b) { b.textContent = n; b.hidden = !n; });
+  }
+  badge();
+  var lang = document.documentElement.lang;
+  var fmt = new Intl.NumberFormat({ de: 'de-DE', en: 'en-IE', it: 'it-IT' }[lang] || 'de-DE', { style: 'currency', currency: 'EUR' });
+  function isKing(id) { return CAT[id] && CAT[id][2]; }
+
+  /* Shop: In den Warenkorb */
+  var shop = document.getElementById('shop');
+  if (shop && shop.hasAttribute('data-king-ids')) {
+    var kings = shop.getAttribute('data-king-ids').split(',');
+    var toast = document.createElement('div');
+    toast.setAttribute('role', 'status');
+    toast.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:#2B2659;color:#FFFDF7;padding:12px 16px 12px 20px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:14px;align-items:center;font-weight:700;font-size:15px;max-width:calc(100vw - 32px);box-sizing:border-box';
+    toast.style.fontFamily = getComputedStyle(shop).fontFamily;
+    toast.hidden = true; document.body.appendChild(toast);
+    var tmr;
+    function show(text, link) {
+      toast.innerHTML = '';
+      var sp = document.createElement('span'); sp.textContent = text; toast.appendChild(sp);
+      if (link) { var a = document.createElement('a'); a.style.fontFamily = 'inherit'; a.href = shop.getAttribute('data-cart-url'); a.textContent = shop.getAttribute('data-view'); a.style.cssText = 'background:#E3A21A;color:#2B1D05;padding:8px 14px;border-radius:10px;font-weight:800;white-space:nowrap'; toast.appendChild(a); }
+      toast.hidden = false; clearTimeout(tmr); tmr = setTimeout(function () { toast.hidden = true; }, 4000);
+    }
+    function add(id) {
+      id = String(id); var c = load();
+      if (c.indexOf(id) >= 0) { show(shop.getAttribute('data-already'), true); return; }
+      if (isKing(id)) c = c.filter(function (x) { return !isKing(x); });
+      c.push(id); save(c); show(shop.getAttribute('data-added'), true);
+    }
+    document.querySelectorAll('[data-add]').forEach(function (b) { b.addEventListener('click', function () { add(b.getAttribute('data-add')); }); });
+    document.querySelectorAll('[data-add-king]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var sel = document.querySelector('[data-plan][aria-checked="true"]');
+        add(kings[sel ? +sel.getAttribute('data-plan') : 0]);
+      });
+    });
+  }
+
+  /* Warenkorb-Seite */
+  var form = document.getElementById('cart-form');
+  if (!form) return;
+  var T = window.VM_T || {};
+  var list = document.querySelector('[data-cart-items]');
+  function render() {
+    var c = load(), total = 0;
+    list.innerHTML = '';
+    c.forEach(function (id) {
+      var p = CAT[id]; total += p[1];
+      var row = document.createElement('div');
+      row.style.cssText = 'display:flex;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #EFE3C8';
+      var dot = document.createElement('span');
+      dot.style.cssText = 'width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;color:#FFFDF7;background:' + p[3];
+      dot.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>';
+      var info = document.createElement('div'); info.style.cssText = 'flex:1;min-width:0;display:flex;flex-direction:column;gap:2px';
+      var nm = document.createElement('span'); nm.style.cssText = 'font-family:Cinzel,serif;font-weight:900;font-size:20px;color:#2B2A3A'; nm.textContent = p[0];
+      var sub = document.createElement('span'); sub.style.cssText = 'font-size:13px;color:#5C5A66;font-weight:700';
+      sub.textContent = p[2] ? T.sub + ' · ' + T[p[2]] : T.once;
+      info.appendChild(nm); info.appendChild(sub);
+      var pr = document.createElement('span'); pr.style.cssText = 'font-weight:800;font-size:18px;white-space:nowrap'; pr.textContent = fmt.format(p[1]);
+      var rm = document.createElement('button'); rm.type = 'button'; rm.textContent = T.remove;
+      rm.style.cssText = 'border:0;background:none;color:#9E1B1F;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;min-height:44px;padding:0 4px';
+      rm.addEventListener('click', function () { save(load().filter(function (x) { return x !== id; })); render(); });
+      row.appendChild(dot); row.appendChild(info); row.appendChild(pr); row.appendChild(rm);
+      list.appendChild(row);
+    });
+    var empty = !c.length;
+    document.querySelector('[data-cart-empty]').hidden = !empty;
+    form.hidden = empty;
+    document.querySelector('[data-cart-total]').textContent = fmt.format(total);
+    document.querySelector('[data-king-note]').hidden = !c.some(isKing);
+  }
+  render();
+
+  var mc = form.querySelector('#mcname'), cc = form.querySelector('#creator-code');
+  try {
+    var au = JSON.parse(localStorage.getItem('velmoria-auth') || 'null');
+    if (au && au.record && au.record.minecraft_name) mc.value = au.record.minecraft_name;
+    cc.value = localStorage.getItem('velmoria-creator-code') || '';
+  } catch (e) {}
+  var m = form.querySelector('[data-msg]'), btn = form.querySelector('[data-submit]');
+  function err(t) { m.textContent = t; m.hidden = !t; }
+  function post(url, body) {
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, status: r.status, data: d }; }); });
+  }
+  function why(r) { var d = r && r.data || {}; return d.detail || d.message || d.title || ''; }
+  function addPkg(ident, id) {
+    var body = { package_id: String(id), quantity: 1 };
+    return post(HL + '/baskets/' + ident + '/packages', body).then(function (r) {
+      if (r.ok || (r.status !== 404 && r.status !== 405)) return r;
+      return post(HL + '/accounts/' + TOKEN + '/baskets/' + ident + '/packages', body);
+    });
+  }
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault(); err('');
+    var name = mc.value.trim(), items = load();
+    if (!items.length) return;
+    if (!/^[A-Za-z0-9_]{3,16}$/.test(name)) { err(T.err_mc); mc.focus(); return; }
+    btn.disabled = true; btn.textContent = T.working;
+    var base = location.origin, basket;
+    post(HL + '/accounts/' + TOKEN + '/baskets', { username: name, complete_url: base + T.thanks, cancel_url: base + T.cart, complete_auto_redirect: true })
+      .then(function (r) {
+        if (!r.ok || !r.data.data) throw r;
+        basket = r.data.data;
+        return items.reduce(function (p, id) { return p.then(function (last) { return addPkg(basket.ident, id).then(function (x) { if (!x.ok) throw x; return x; }); }); }, Promise.resolve());
+      })
+      .then(function (last) {
+        if (last && last.data && last.data.data) basket = last.data.data;
+        var code = cc.value.trim();
+        if (!code) return null;
+        try { localStorage.setItem('velmoria-creator-code', code); } catch (e) {}
+        return post(HL + '/accounts/' + TOKEN + '/baskets/' + basket.ident + '/creator-codes', { creator_code: code }).catch(function () { return null; });
+      })
+      .then(function () { return fetch(HL + '/accounts/' + TOKEN + '/baskets/' + basket.ident).then(function (r) { return r.json(); }); })
+      .then(function (d) {
+        var b = (d && d.data) || basket;
+        if (b.links && b.links.checkout) { location.href = b.links.checkout; return; }
+        return fetch(HL + '/accounts/' + TOKEN + '/baskets/' + b.ident + '/auth?returnUrl=' + encodeURIComponent(base + T.cart + '?basket=' + b.ident))
+          .then(function (r) { return r.json(); })
+          .then(function (opts) { var o = Array.isArray(opts) ? opts[0] : (opts.data && opts.data[0]); if (o && o.url) location.href = o.url; else throw {}; });
+      })
+      .catch(function (r) {
+        btn.disabled = false; btn.textContent = T.checkout;
+        var w = why(r);
+        err(T.err_checkout + (w ? ' (' + w + ')' : ''));
+      });
+  });
+
+  /* Rückkehr nach Tebex-Login: direkt zur Kasse */
+  var back = new URLSearchParams(location.search).get('basket');
+  if (back) {
+    fetch(HL + '/accounts/' + TOKEN + '/baskets/' + encodeURIComponent(back)).then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.data && d.data.links && d.data.links.checkout) location.href = d.data.links.checkout; })
+      .catch(function () {});
+  }
+})();
+
+/* Danke-Seite: Warenkorb leeren */
+if (document.querySelector('[data-thanks]')) { try { localStorage.removeItem('velmoria-cart'); } catch (e) {} document.querySelectorAll('[data-cart-count]').forEach(function (b) { b.hidden = true; }); }
