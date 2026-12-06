@@ -142,6 +142,12 @@
     var r = king ? 'König' : (COL[rec.rank] ? rec.rank : '');
     var c = COL[r] || ['#B8B2A0', '#3B3A4A'];
     var lang = document.documentElement.lang;
+    document.querySelectorAll('[data-rank-badge]').forEach(function (b) {
+      b.hidden = !r;
+      if (!r) return;
+      b.style.background = c[0]; b.style.color = c[1];
+      b.querySelector('[data-rank-badge-text]').textContent = r.toUpperCase();
+    });
     document.querySelectorAll('[data-rank-card]').forEach(function (card) {
       var bs = card.matches('[data-rc-border]') ? [card] : [];
       card.querySelectorAll('[data-rc-border]').forEach(function (b) { bs.push(b); });
