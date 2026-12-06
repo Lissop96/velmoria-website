@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statuswerte – Velmoria Wiki</title><meta name="description" content="">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../wiki.css"></head>
+<body><header class="top"><a class="logo" href="/"><img src="/assets/logo.webp" alt="" width="40" height="40">Velmoria</a>
+<a class="home" href="../index.html">Wiki</a><input id="q" type="search" placeholder="Suchen …" aria-label="Wiki durchsuchen">
+<a class="dc" href="https://discord.gg/V2V75bUQD">Discord</a></header>
+<div id="hits" hidden></div>
+<div class="wrap"><nav class="side"><b>Erste Schritte</b><a href="../01-erste-schritte/erste-30-minuten.html">Die ersten 30 Minuten</a><a href="../01-erste-schritte/resourcepack.html">Resourcepack</a><a href="../01-erste-schritte/tutorial.html">Tutorial</a><a href="../01-erste-schritte/verbinden.html">Verbinden</a><b>Welten</b><a href="../02-welten/freiwelt.html">Freiwelt</a><a href="../02-welten/hauptwelt.html">Hauptwelt</a><a href="../02-welten/lobby.html">Lobby</a><a href="../02-welten/nether-end.html">Nether &amp; End</a><b>Befehle</b><a href="../03-befehle/alphabetisch.html">Befehle A–Z</a><a href="../03-befehle/nach-thema.html">Befehle nach Thema</a><b>Klassen</b><a href="../04-klassen/assassine.html">Assassine</a><a href="../04-klassen/berserker.html">Berserker</a><a href="../04-klassen/heiler.html">Heiler</a><a href="../04-klassen/krieger.html">Krieger</a><a href="../04-klassen/magier.html">Magier</a><a href="../04-klassen/paladin.html">Paladin</a><a href="../04-klassen/pionier.html">Pionier</a><a href="../04-klassen/uebersicht.html">Klassen – Übersicht</a><a href="../04-klassen/waldlaeufer.html">Waldläufer</a><b>Berufe &amp; Stationen</b><a href="../05-berufe-stationen/abbau-tempo.html">Abbau-Tempo</a><a href="../05-berufe-stationen/amboss.html">Amboss</a><a href="../05-berufe-stationen/berufe.html">Berufe</a><a href="../05-berufe-stationen/braustand.html">Braustand</a><a href="../05-berufe-stationen/brutstaette.html">Brutstätte</a><a href="../05-berufe-stationen/buchbinderei.html">Buchbinderei</a><a href="../05-berufe-stationen/flaechenabbau.html">Flächenabbau</a><a href="../05-berufe-stationen/gerbstand.html">Gerbstand</a><a href="../05-berufe-stationen/holzsaegewerk.html">Holzsägewerk</a><a href="../05-berufe-stationen/kochen.html">Kochen</a><a href="../05-berufe-stationen/kochstelle.html">Kochstelle</a><a href="../05-berufe-stationen/meissel.html">Meissel</a><a href="../05-berufe-stationen/ofen.html">Velmoria-Ofen</a><a href="../05-berufe-stationen/recycler.html">Recycler</a><a href="../05-berufe-stationen/runentisch.html">Runentisch</a><a href="../05-berufe-stationen/spinnrad.html">Spinnrad</a><a href="../05-berufe-stationen/stationen-allgemein.html">Werkstationen – Grundlagen</a><a href="../05-berufe-stationen/werkbank.html">Velmoria-Werkbank</a><a href="../05-berufe-stationen/zaubertisch.html">Zaubertisch</a><b>Materialien</b><a href="../06-materialien/barren-reinheit.html">Barren &amp; Reinheit</a><a href="../06-materialien/erze-fundorte.html">Erze &amp; Fundorte</a><a href="../06-materialien/tiers.html">Material-Stufen (Tiers T1–T10)</a><b>Crafting</b><a href="../07-crafting/pve-pvp-ruestungsarten.html">PvE/PvP &amp; Rüstungsarten</a><a href="../07-crafting/qualitaet.html">Qualität</a><a href="../07-crafting/seltenheiten.html">Seltenheiten</a><a href="../07-crafting/velmorisch.html">Velmorisch geschmiedet</a><a href="../07-crafting/zufallswerte.html">Zufallswerte &amp; Würfe</a><b>Kampf &amp; Werte</b><a href="../08-kampf/fernkampf-nahkampf.html">Fern- und Nahkampf</a><a href="../08-kampf/krit.html">Kritische Treffer</a><a href="../08-kampf/lebenspunkte.html">Lebenspunkte</a><a href="../08-kampf/pve-pvp.html">PvE &amp; PvP</a><a href="../08-kampf/schaden-und-schutz.html">Schaden &amp; Schutz</a><a href="../08-kampf/statuswerte.html">Statuswerte</a><a href="../08-kampf/treffer-anzeige.html">Treffer-Anzeige</a><b>Verbessern</b><a href="../09-verbessern/aufwerten.html">Aufwerten</a><a href="../09-verbessern/buecher.html">Bücher</a><a href="../09-verbessern/elytra.html">Elytra im Brustpanzer</a><a href="../09-verbessern/relikte.html">Titanen-Relikte</a><a href="../09-verbessern/runen-steine.html">Runen &amp; Steine</a><a href="../09-verbessern/verzaubern.html">Verzaubern</a><b>Sets</b><a href="../10-sets/sets.html">Sets</a><b>Pets</b><a href="../11-pets/pets.html">Pets</a><b>Kisten &amp; Booster</b><a href="../12-kisten-booster/booster.html">Booster &amp; Vouchers</a><a href="../12-kisten-booster/kisten.html">Loot-Kisten</a><a href="../12-kisten-booster/postfach.html">Postfach</a><b>Mobs &amp; Bosse</b><a href="../13-mobs-bosse/bosse.html">Bosse</a><a href="../13-mobs-bosse/monstergebiete.html">Monstergebiete</a><a href="../13-mobs-bosse/titanen.html">Aufstieg der Titanen</a><b>Meilensteine</b><a href="../14-meilensteine/meilensteine.html">Meilensteine</a><b>Alltag</b><a href="../15-alltag/events.html">Eventkalender</a><a href="../15-alltag/graeber.html">Gräber</a><a href="../15-alltag/gruppe.html">Gruppe</a><a href="../15-alltag/hud.html">HUD (Anzeige)</a><a href="../15-alltag/kompass.html">Kompass (Hauptmenü)</a><a href="../15-alltag/mmo-truhen.html">MMO-Truhen</a><a href="../15-alltag/rucksack-endertruhe.html">Rucksack &amp; Endertruhe</a><a href="../15-alltag/tab-liste.html">TAB-Liste (Spielerliste)</a><a href="../15-alltag/teleport-punkte.html">Teleport-Punkte</a><b>Claims &amp; Gilden</b><a href="../16-claims-gilden/freiwelt-claims.html">Claims in der Freiwelt</a><a href="../16-claims-gilden/gilden.html">Gilden</a><a href="../16-claims-gilden/grundstuecke.html">Grundstücke</a><a href="../16-claims-gilden/warps.html">Warps</a><b>Ränge &amp; Shop</b><a href="../17-raenge-shop/raenge.html">Ränge &amp; Shop</a><b>Regeln &amp; FAQ</b><a href="../18-regeln-faq/faq.html">Häufige Fragen (FAQ)</a><a href="../18-regeln-faq/kontakt.html">Kontakt &amp; Melden</a><a href="../18-regeln-faq/regeln.html">Serverregeln</a><b>Changelog</b><a href="../19-changelog/changelog.html">Changelog</a><b>Tabellen</b><a href="../tabellen/befehle-spieler.html">Alle Spieler-Befehle</a><a href="../tabellen/berufe.html">Berufe (Tabelle)</a><a href="../tabellen/erze.html">Erze</a><a href="../tabellen/kisten.html">Kisten (Tabelle)</a><a href="../tabellen/meilensteine.html">Meilensteine (Tabelle)</a><a href="../tabellen/meissel.html">Meissel-Umwandlungen</a><a href="../tabellen/pets.html">Pets (Tabelle)</a><a href="../tabellen/sets.html">Sets (Tabelle)</a><a href="../tabellen/stationen.html">Stationen (Tabelle)</a><a href="../tabellen/statuswerte.html" class=on>Statuswerte</a><a href="../tabellen/tiers.html">Material-Tiers</a><a href="../tabellen/vouchers.html">Vouchers</a></nav><main><!-- ERZEUGT von wiki-build.sh – nicht von Hand ändern. Quelle: stats.yml -->
+<h1 id="alle-statuswerte">Alle Statuswerte</h1>
+<p><em>Stand: 06.12.2026</em></p>
+<table>
+<thead>
+<tr>
+<th>Wert</th>
+<th>Gruppe</th>
+<th>Beschreibung</th>
+<th>Einheit</th>
+<th>Obergrenze</th>
+<th>gilt in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Krit-Chance</td>
+<td>ATTACK</td>
+<td>Chance auf kritische Treffer. Grundchance 5 %, Obergrenze gilt für die Gesamtchance.</td>
+<td>%</td>
+<td>60.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Krit-Schaden</td>
+<td>ATTACK</td>
+<td>Zusätzlicher Schaden kritischer Treffer. Grundbonus +50 %.</td>
+<td>%</td>
+<td>200.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Fertigkeitsschaden</td>
+<td>ATTACK</td>
+<td>Erhöht den Schaden deiner Fähigkeiten.</td>
+<td>%</td>
+<td>100.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Abklingzeit der Fertigkeiten</td>
+<td>ATTACK</td>
+<td>Verkürzt die Abklingzeiten deiner Fähigkeiten und die Zeit zwischen zwei Fähigkeiten.</td>
+<td>%</td>
+<td>40.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Schaden gegen Monster (PvE)</td>
+<td>ATTACK</td>
+<td>Mehr Schaden gegen Monster.</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Schaden gegen Spieler</td>
+<td>ATTACK</td>
+<td>Mehr Schaden gegen Spieler.</td>
+<td>%</td>
+<td>–</td>
+<td>nur PvP</td>
+</tr>
+<tr>
+<td>Lebensraub</td>
+<td>ATTACK</td>
+<td>Jeder Treffer heilt dich um einen Teil des verursachten Schadens.</td>
+<td>%</td>
+<td>20.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Genauigkeit</td>
+<td>ATTACK</td>
+<td>Senkt die Ausweichchance von Spielern.</td>
+<td>%</td>
+<td>40.0</td>
+<td>nur PvP</td>
+</tr>
+<tr>
+<td>Angriffsgeschwindigkeit</td>
+<td>ATTACK</td>
+<td>Verkürzt die Zeit zwischen zwei Angriffen mit jeder Waffe (max. 5 pro Sekunde).</td>
+<td>%</td>
+<td>50.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Blutungschance</td>
+<td>ATTACK</td>
+<td>Chance auf Blutung (Schaden über Zeit). Höhere Stufen erhöhen auch den Blutungsschaden.</td>
+<td>%</td>
+<td>30.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Verlangsamung</td>
+<td>ATTACK</td>
+<td>Chance, Spieler und Monster zu verlangsamen.</td>
+<td>%</td>
+<td>30.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Betäubungschance</td>
+<td>ATTACK</td>
+<td>Chance, das Ziel kurz zu betäuben.</td>
+<td>%</td>
+<td>15.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Wut-Erzeugung</td>
+<td>ATTACK</td>
+<td>Du erzeugst mehr Wut pro Treffer.</td>
+<td>%</td>
+<td>100.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Heiliger Schaden</td>
+<td>ATTACK</td>
+<td>Mehr Schaden mit heiligen Fähigkeiten und heiligem Element.</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Schildstärke</td>
+<td>ATTACK</td>
+<td>Deine Schutzfähigkeiten geben zusätzlich einen Schild (Absorption).</td>
+<td>LP</td>
+<td>20.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Segensdauer</td>
+<td>ATTACK</td>
+<td>Deine Segen, Auren und Schutzeffekte halten länger.</td>
+<td>%</td>
+<td>50.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Schaden gegen Untote</td>
+<td>ATTACK</td>
+<td>Mehr Schaden gegen Zombies, Skelette und andere Untote.</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Hinterhaltschaden</td>
+<td>ATTACK</td>
+<td>Mehr Schaden bei Angriffen von hinten.</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Giftchance</td>
+<td>ATTACK</td>
+<td>Chance, das Ziel zu vergiften.</td>
+<td>%</td>
+<td>30.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Ausführung</td>
+<td>ATTACK</td>
+<td>Mehr Schaden gegen Ziele unter 30 % Leben.</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Tarnungsdauer</td>
+<td>ATTACK</td>
+<td>Deine Unsichtbarkeit hält länger.</td>
+<td>%</td>
+<td>50.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Doppelschlag-Chance</td>
+<td>ATTACK</td>
+<td>Chance auf einen zweiten Treffer mit 50 % Schaden.</td>
+<td>%</td>
+<td>20.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Manakosten-Reduktion</td>
+<td>ATTACK</td>
+<td>Deine Fähigkeiten kosten weniger Mana.</td>
+<td>%</td>
+<td>30.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Heilkraft</td>
+<td>ATTACK</td>
+<td>Deine Heilungen sind stärker.</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Vitalität</td>
+<td>DEFENSE</td>
+<td>Mehr maximale Lebenspunkte (+10 LP je Stufe).</td>
+<td>LP</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Rüstung</td>
+<td>DEFENSE</td>
+<td>Verringert jeden erlittenen Schaden. 100 Rüstung = 50 % weniger Schaden.</td>
+<td></td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Lebensregeneration</td>
+<td>DEFENSE</td>
+<td>Du heilst dich ständig ein wenig.</td>
+<td>LP/s</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Ausweichchance</td>
+<td>DEFENSE</td>
+<td>Chance, einem Angriff komplett auszuweichen.</td>
+<td>%</td>
+<td>40.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Heilaufnahme</td>
+<td>DEFENSE</td>
+<td>Erhöht jede Heilung, die du erhältst (Tränke, Fähigkeiten, Lebensraub).</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Standhaftigkeit</td>
+<td>DEFENSE</td>
+<td>Weniger Schaden durch kritische Treffer und kürzere Betäubung/Verlangsamung.</td>
+<td>%</td>
+<td>50.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Magie-Resistenz</td>
+<td>DEFENSE</td>
+<td>Weniger Schaden durch Magie und Fähigkeiten (Element-Resistenz, Obergrenze 50 %).</td>
+<td>%</td>
+<td>50.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Reflektierchance</td>
+<td>DEFENSE</td>
+<td>Chance, die Hälfte eines Projektilschadens auf den Schützen zurückzuwerfen.</td>
+<td>%</td>
+<td>30.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Dornen</td>
+<td>DEFENSE</td>
+<td>Angreifer erleiden einen Teil ihres Nahkampfschadens selbst.</td>
+<td>%</td>
+<td>30.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Rückstossresistenz</td>
+<td>DEFENSE</td>
+<td>Du wirst weniger weit zurückgestossen.</td>
+<td>%</td>
+<td>100.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Rückstossschlag</td>
+<td>DEFENSE</td>
+<td>Deine Nahkampftreffer stossen weiter zurück. 100 % = eine Rückstoss-Stufe.</td>
+<td>%</td>
+<td>100.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Ausdauer</td>
+<td>OTHER</td>
+<td>Erhöht deine maximale Ausdauer.</td>
+<td></td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Ausdauerregeneration</td>
+<td>OTHER</td>
+<td>Deine Ausdauer erholt sich schneller.</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Manaregeneration</td>
+<td>OTHER</td>
+<td>Dein Mana erholt sich schneller.</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Geschwindigkeit</td>
+<td>OTHER</td>
+<td>Du läufst schneller.</td>
+<td>%</td>
+<td>20.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Sprungkraft</td>
+<td>OTHER</td>
+<td>Du springst höher.</td>
+<td>%</td>
+<td>30.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Turbostart</td>
+<td>OTHER</td>
+<td>Beim Sprintstart bekommst du kurz Tempo. Abklingzeit 3 Sekunden.</td>
+<td>s</td>
+<td>2.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Lifeskill-XP-Bonus</td>
+<td>OTHER</td>
+<td>Mehr XP in allen Lifeskills (Bergbau, Holzfällen, Schmieden …). Nur PvE.</td>
+<td>%</td>
+<td>100.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Kampf-XP-Bonus</td>
+<td>OTHER</td>
+<td>Mehr Klassen-XP aus Monstern. Nur PvE.</td>
+<td>%</td>
+<td>100.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Plünderungsbonus</td>
+<td>OTHER</td>
+<td>Menge: Chance auf einen zusätzlichen Beute-Wurf bei Monstern. Qualität: etwas bessere Seltenheit (Legendär bleibt gedeckelt). Nur PvE.</td>
+<td>%</td>
+<td>50.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Münzenbonus</td>
+<td>OTHER</td>
+<td>Mehr Münzen aus Monstern, Meilensteinen und beim Händler. Nur PvE.</td>
+<td>%</td>
+<td>100.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Einsammelradius</td>
+<td>OTHER</td>
+<td>Gegenstände und XP in der Nähe fliegen zu dir.</td>
+<td>Blöcke</td>
+<td>5.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Reparaturrabatt</td>
+<td>OTHER</td>
+<td>Reparaturen am Amboss werden günstiger.</td>
+<td>%</td>
+<td>50.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Fallschaden</td>
+<td>OTHER</td>
+<td>Du erleidest weniger Fallschaden.</td>
+<td>%</td>
+<td>80.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Schaden gegen Bosse</td>
+<td>ATTACK</td>
+<td>Mehr Schaden gegen Bosse.</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Schutz gegen Monster (PvE)</td>
+<td>DEFENSE</td>
+<td>Weniger Schaden durch Monster.</td>
+<td>%</td>
+<td>60.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Verteidigung gegen Bosse</td>
+<td>DEFENSE</td>
+<td>Weniger Schaden durch Bosse.</td>
+<td>%</td>
+<td>60.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Verteidigung gegen Spieler</td>
+<td>DEFENSE</td>
+<td>Weniger Schaden durch Spieler.</td>
+<td>%</td>
+<td>60.0</td>
+<td>nur PvP</td>
+</tr>
+<tr>
+<td>Schaden gegen Krieger</td>
+<td>ATTACK</td>
+<td>Mehr Schaden gegen Spieler der Klasse Krieger.</td>
+<td>%</td>
+<td>–</td>
+<td>nur PvP</td>
+</tr>
+<tr>
+<td>Schaden gegen Paladin</td>
+<td>ATTACK</td>
+<td>Mehr Schaden gegen Spieler der Klasse Paladin.</td>
+<td>%</td>
+<td>–</td>
+<td>nur PvP</td>
+</tr>
+<tr>
+<td>Schaden gegen Assassine</td>
+<td>ATTACK</td>
+<td>Mehr Schaden gegen Spieler der Klasse Assassine.</td>
+<td>%</td>
+<td>–</td>
+<td>nur PvP</td>
+</tr>
+<tr>
+<td>Schaden gegen Magier</td>
+<td>ATTACK</td>
+<td>Mehr Schaden gegen Spieler der Klasse Magier.</td>
+<td>%</td>
+<td>–</td>
+<td>nur PvP</td>
+</tr>
+<tr>
+<td>Schaden gegen Heiler</td>
+<td>ATTACK</td>
+<td>Mehr Schaden gegen Spieler der Klasse Heiler.</td>
+<td>%</td>
+<td>–</td>
+<td>nur PvP</td>
+</tr>
+<tr>
+<td>Schaden gegen Waldläufer</td>
+<td>ATTACK</td>
+<td>Mehr Schaden gegen Spieler der Klasse Waldläufer.</td>
+<td>%</td>
+<td>–</td>
+<td>nur PvP</td>
+</tr>
+<tr>
+<td>Verteidigung gegen Krieger</td>
+<td>DEFENSE</td>
+<td>Weniger Schaden durch Spieler der Klasse Krieger.</td>
+<td>%</td>
+<td>60.0</td>
+<td>nur PvP</td>
+</tr>
+<tr>
+<td>Verteidigung gegen Paladin</td>
+<td>DEFENSE</td>
+<td>Weniger Schaden durch Spieler der Klasse Paladin.</td>
+<td>%</td>
+<td>60.0</td>
+<td>nur PvP</td>
+</tr>
+<tr>
+<td>Verteidigung gegen Assassine</td>
+<td>DEFENSE</td>
+<td>Weniger Schaden durch Spieler der Klasse Assassine.</td>
+<td>%</td>
+<td>60.0</td>
+<td>nur PvP</td>
+</tr>
+<tr>
+<td>Verteidigung gegen Magier</td>
+<td>DEFENSE</td>
+<td>Weniger Schaden durch Spieler der Klasse Magier.</td>
+<td>%</td>
+<td>60.0</td>
+<td>nur PvP</td>
+</tr>
+<tr>
+<td>Verteidigung gegen Heiler</td>
+<td>DEFENSE</td>
+<td>Weniger Schaden durch Spieler der Klasse Heiler.</td>
+<td>%</td>
+<td>60.0</td>
+<td>nur PvP</td>
+</tr>
+<tr>
+<td>Verteidigung gegen Waldläufer</td>
+<td>DEFENSE</td>
+<td>Weniger Schaden durch Spieler der Klasse Waldläufer.</td>
+<td>%</td>
+<td>60.0</td>
+<td>nur PvP</td>
+</tr>
+<tr>
+<td>Bergbau-Effizienz</td>
+<td>OTHER</td>
+<td>Schnelleres Abbauen. (wirkt ab den Lifeskills)</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Bergbau-Glück</td>
+<td>OTHER</td>
+<td>Mehr Ertrag beim Abbauen. (wirkt ab den Lifeskills)</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Holzfällen-Effizienz</td>
+<td>OTHER</td>
+<td>Schnelleres Holzfällen. (wirkt ab den Lifeskills)</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Holzfällen-Glück</td>
+<td>OTHER</td>
+<td>Mehr Ertrag beim Holzfällen. (wirkt ab den Lifeskills)</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Landwirtschafts-Effizienz</td>
+<td>OTHER</td>
+<td>Schnelleres Ernten. (wirkt ab den Lifeskills)</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Landwirtschafts-Glück</td>
+<td>OTHER</td>
+<td>Mehr Ertrag beim Ernten. (wirkt ab den Lifeskills)</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Archäologie-Effizienz</td>
+<td>OTHER</td>
+<td>Schnelleres Graben. (wirkt ab den Lifeskills)</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Archäologie-Glück</td>
+<td>OTHER</td>
+<td>Mehr Ertrag beim Graben. (wirkt ab den Lifeskills)</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Angel-Effizienz</td>
+<td>OTHER</td>
+<td>Schnelleres Angeln. (wirkt ab den Lifeskills)</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Angel-Glück</td>
+<td>OTHER</td>
+<td>Mehr Ertrag beim Angeln. (wirkt ab den Lifeskills)</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Kräuterkunde-Effizienz</td>
+<td>OTHER</td>
+<td>Schnelleres Sammeln. (wirkt ab den Lifeskills)</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Kräuterkunde-Glück</td>
+<td>OTHER</td>
+<td>Mehr Ertrag beim Sammeln. (wirkt ab den Lifeskills)</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Salvengrösse</td>
+<td>ATTACK</td>
+<td>Mehr Pfeile pro Armbrust-Salve. 5 Punkte = +1 Pfeil (max. 9 Pfeile).</td>
+<td>Pfeile</td>
+<td>6.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Präzision</td>
+<td>ATTACK</td>
+<td>Der Fächer der Salve wird enger – nützlich auf mittlere Distanz.</td>
+<td>%</td>
+<td>90.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Nahdistanz-Schaden</td>
+<td>ATTACK</td>
+<td>Mehr Schaden mit der Armbrust gegen Ziele in bis zu 6 Blöcken.</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Fallen- &amp; Geschützschaden</td>
+<td>ATTACK</td>
+<td>Mehr Schaden durch Fallen und den Geschützturm.</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Raserei-Schaden</td>
+<td>ATTACK</td>
+<td>Verstärkt den Bonus-Schaden bei wenig Leben (Streitaxt).</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Blutrausch</td>
+<td>ATTACK</td>
+<td>Heilt dich um einen Teil deines maximalen Lebens, wenn ein Gegner stirbt.</td>
+<td>%</td>
+<td>20.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Giftschaden</td>
+<td>ATTACK</td>
+<td>Stärkeres Gift (höhere Giftstufe).</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Schaden gegen Pionier</td>
+<td>ATTACK</td>
+<td>Mehr Schaden gegen Spieler der Klasse Pionier.</td>
+<td>%</td>
+<td>–</td>
+<td>nur PvP</td>
+</tr>
+<tr>
+<td>Schaden gegen Berserker</td>
+<td>ATTACK</td>
+<td>Mehr Schaden gegen Spieler der Klasse Berserker.</td>
+<td>%</td>
+<td>–</td>
+<td>nur PvP</td>
+</tr>
+<tr>
+<td>Verteidigung gegen Pionier</td>
+<td>DEFENSE</td>
+<td>Weniger Schaden durch Spieler der Klasse Pionier.</td>
+<td>%</td>
+<td>60.0</td>
+<td>nur PvP</td>
+</tr>
+<tr>
+<td>Verteidigung gegen Berserker</td>
+<td>DEFENSE</td>
+<td>Weniger Schaden durch Spieler der Klasse Berserker.</td>
+<td>%</td>
+<td>60.0</td>
+<td>nur PvP</td>
+</tr>
+<tr>
+<td>Schwungstärke</td>
+<td>ATTACK</td>
+<td>Mehr Schaden bei voll aufgeladenem Nahkampfschlag.</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Blutungsschaden</td>
+<td>ATTACK</td>
+<td>Zusätzlicher Schaden pro Sekunde, solange eine Blutung läuft.</td>
+<td>Schaden/s</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Brand-/Frostchance</td>
+<td>ATTACK</td>
+<td>Chance, das Ziel zu entzünden (Feuer) oder zu verlangsamen (Frost/Arkan).</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Abwehrchance</td>
+<td>DEFENSE</td>
+<td>Chance, einen Treffer komplett zu blocken (nur Schild/Zweithand, Obergrenze 40 %).</td>
+<td>%</td>
+<td>40.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Unterwasseratmung</td>
+<td>DEFENSE</td>
+<td>Länger Luft unter Wasser.</td>
+<td>Stufen</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Häutungs-Effizienz</td>
+<td>OTHER</td>
+<td>Häutungsmesser: schneller häuten (mehr Schaden an Tieren).</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Häutungs-Glück</td>
+<td>OTHER</td>
+<td>Häutungsmesser: mehr Rohhaut/Beute (über 100 % = sicher +1).</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Angriff</td>
+<td>ATTACK</td>
+<td>Mehr Schaden mit jeder Waffe (Angriff-Topf). Deckel je Material: Stein +40 % … Velmorion +220 %.</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Verzauberung: Schaden</td>
+<td>ATTACK</td>
+<td>Aus Büchern (Schärfe, Stärke, Magiestärke). Eigener Topf ohne Deckel, wächst immer langsamer.</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Durchschlag</td>
+<td>ATTACK</td>
+<td>Ignoriert diesen Anteil der Rüstung des Ziels. Obergrenze 40 %. Gilt gegen Monster und Spieler.</td>
+<td>%</td>
+<td>40.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Schutz</td>
+<td>DEFENSE</td>
+<td>Verstärkt deine Rüstung (Schutz-Topf). Deckel je Material wie beim Angriff.</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Verzauberung: Schutz</td>
+<td>DEFENSE</td>
+<td>Aus dem Buch „Schutz“. Verstärkt deine Rüstung, wächst immer langsamer.</td>
+<td>%</td>
+<td>–</td>
+<td>PvE &amp; PvP</td>
+</tr>
+<tr>
+<td>Flächenschaden</td>
+<td>ATTACK</td>
+<td>Ein Teil deines Schadens trifft auch Gegner in der Nähe (Schwunghieb, Spaltschlag).</td>
+<td>%</td>
+<td>50.0</td>
+<td>PvE &amp; PvP</td>
+</tr>
+</tbody>
+</table></main></div>
+<footer>Velmoria Wiki · <a href="/">velmoria.me</a></footer>
+<script>window.WIKI_ROOT="../";</script><script src="../suche.js"></script></body></html>
