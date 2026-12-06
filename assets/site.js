@@ -100,6 +100,7 @@
       .then(function (r) { return r.text().then(function (t) { var d = null; try { d = t ? JSON.parse(t) : null; } catch (e) {} return { ok: r.ok, status: r.status, data: d }; }); })
       .catch(function () { return { ok: false, status: 0, data: null }; });
   }
+  function nextUrl() { var n = ''; try { n = sessionStorage.getItem('velmoria-next') || ''; sessionStorage.removeItem('velmoria-next'); } catch (e) {} return n.charAt(0) === '/' && n.charAt(1) !== '/' ? n : ''; }
   function homeUrl() { var l = document.documentElement.lang; return l === 'de' ? '/' : '/' + l + '/'; }
 
   var auth = get();
@@ -180,7 +181,7 @@
   /* Anmelden: Passwort -> Code per E-Mail */
   var lf = document.getElementById('login-form');
   if (lf) {
-    if (auth) { location.replace(T.area); return; }
+    if (auth) { location.replace(nextUrl() || T.area); return; }
     var step = 1, mfaId = '', otpId = '', email = '';
     var btn = lf.querySelector('[data-submit]');
     var showStep = function (n) {
@@ -189,7 +190,7 @@
       btn.textContent = n === 1 ? T.btn_next : T.btn_login;
       if (n === 2) { var c = lf.querySelector('#code'); c.value = ''; c.focus(); }
     };
-    var finish = function (d) { auth = { token: d.token, record: d.record }; set(auth); location.href = T.area; };
+    var finish = function (d) { auth = { token: d.token, record: d.record }; set(auth); location.href = nextUrl() || T.area; };
     var sendCode = function () {
       return api('request-otp', { email: email }).then(function (r) {
         if (r.ok && r.data && r.data.otpId) { otpId = r.data.otpId; return true; }
@@ -562,3 +563,117 @@
 
 /* Danke-Seite: Warenkorb leeren */
 if (document.querySelector('[data-thanks]')) { try { localStorage.removeItem('velmoria-cart'); } catch (e) {} document.querySelectorAll('[data-cart-count]').forEach(function (b) { b.hidden = true; }); }
+
+/* ---------- Velmoria Bewerbungen ---------- */
+(function () {
+  var API = 'https://swisslife.playit.plus';
+  var T = window.VM_T || {};
+  function auth() { try { return JSON.parse(localStorage.getItem('velmoria-auth') || 'null'); } catch (e) { return null; } }
+  function call(method, path, body) {
+    var a = auth(); var h = { 'Content-Type': 'application/json' };
+    if (a && a.token) h.Authorization = a.token;
+    return fetch(API + path, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.text().then(function (t) { var d = null; try { d = t ? JSON.parse(t) : null; } catch (e) {} return { ok: r.ok, status: r.status, data: d }; }); })
+      .catch(function () { return { ok: false, status: 0, data: null }; });
+  }
+
+  /* Meine Bewerbungen (Mein Bereich) */
+  var my = document.querySelector('[data-my-apps]');
+  if (my && auth()) {
+    var names = {}; try { names = JSON.parse(my.getAttribute('data-names')); } catch (e) {}
+    var COL = { eingegangen: ['#EFE7D6', '#4A300A'], in_pruefung: ['#FBF1DC', '#8A5A12'], gespraech: ['#E6E3F5', '#3C3489'], angenommen: ['#E3F1DF', '#27500A'], abgelehnt: ['#F7E4DF', '#6E1216'] };
+    call('GET', '/api/velmoria/bewerbungen').then(function (r) {
+      var items = r.ok && r.data && r.data.items || [];
+      if (!items.length) return;
+      var list = my.querySelector('[data-my-apps-list]'); list.innerHTML = '';
+      var loc = { de: 'de-CH', en: 'en-GB', it: 'it-CH', fr: 'fr-CH' }[document.documentElement.lang] || 'de-CH';
+      items.forEach(function (it, i) {
+        var row = document.createElement('div');
+        row.style.cssText = 'display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 0;' + (i ? 'border-top:1px solid #EFE3C8' : '');
+        var n = document.createElement('span'); n.style.cssText = 'font-family:Cinzel,serif;font-weight:900;font-size:18px;flex:1;min-width:160px'; n.textContent = names[it.rolle] || it.rolle;
+        var d = document.createElement('span'); d.style.cssText = 'font-size:14px;color:#5C5A66;font-weight:700';
+        var dt = new Date(String(it.created).replace(' ', 'T')); d.textContent = isNaN(dt) ? '' : dt.toLocaleDateString(loc, { day: '2-digit', month: '2-digit', year: 'numeric' });
+        var s = document.createElement('span'); var c = COL[it.status] || COL.eingegangen;
+        s.style.cssText = 'font-size:12px;font-weight:900;letter-spacing:.6px;padding:5px 12px;border-radius:999px;background:' + c[0] + ';color:' + c[1];
+        s.textContent = T['st_' + it.status] || it.status;
+        row.appendChild(n); row.appendChild(d); row.appendChild(s); list.appendChild(row);
+      });
+      my.hidden = false;
+    });
+  }
+
+  /* Bewerbungsformular */
+  var form = document.getElementById('apply-form');
+  if (!form) return;
+  var loginBox = document.querySelector('[data-apply-login]'), done = document.querySelector('[data-apply-done]');
+  var sel = document.getElementById('apply-role'), btn = form.querySelector('[data-submit]'), m = form.querySelector('[data-msg]');
+  function needLogin() {
+    try { sessionStorage.setItem('velmoria-next', location.pathname + location.search); } catch (e) {}
+    form.hidden = true; loginBox.hidden = false;
+  }
+  if (!auth()) { needLogin(); return; }
+  form.hidden = false;
+  var q = new URLSearchParams(location.search).get('rolle');
+  if (q && sel.querySelector('option[value="' + q.replace(/[^a-z_]/g, '') + '"]')) sel.value = q;
+  function cur() { return form.querySelector('fieldset[data-role="' + sel.value + '"]'); }
+  function show() {
+    form.querySelectorAll('fieldset[data-role]').forEach(function (f) { f.hidden = f.getAttribute('data-role') !== sel.value; });
+    form.querySelector('[data-apply-rolename]').textContent = sel.options[sel.selectedIndex].text;
+    try { history.replaceState(null, '', location.pathname + '?rolle=' + sel.value); } catch (e) {}
+  }
+  sel.addEventListener('change', show); show();
+
+  function value(box) {
+    var t = box.getAttribute('data-t');
+    if (t === 'checks') return Array.prototype.map.call(box.querySelectorAll('input:checked'), function (i) { return i.value; });
+    if (t === 'yesno') { var r = box.querySelector('input:checked'); return r ? r.value : ''; }
+    if (t === 'confirm') return box.querySelector('input').checked;
+    if (t === 'number') { var v = box.querySelector('input').value.trim(); return v === '' ? '' : Number(v); }
+    return box.querySelector('input, textarea, select').value.trim();
+  }
+  function setErr(box, text) {
+    var e = box.querySelector('[data-err]'); e.textContent = text || ''; e.hidden = !text;
+    box.querySelectorAll('input:not([type=checkbox]):not([type=radio]), textarea, select').forEach(function (i) { i.style.borderColor = text ? '#9E1B1F' : '#E2C98E'; });
+  }
+  function check(box, v) {
+    var t = box.getAttribute('data-t'), req = box.getAttribute('data-req') === '1';
+    var min = box.getAttribute('data-min'), empty = v === '' || v === false || (Array.isArray(v) && !v.length);
+    if (empty) return req ? 'required' : '';
+    if (t === 'url' && !/^https?:\/\/\S+\.\S+/.test(v)) return 'url';
+    if (t === 'number' && (typeof v !== 'number' || isNaN(v))) return 'number';
+    if (t === 'number' && min !== '' && v < +min) return 'min';
+    if ((t === 'textarea' || t === 'text') && min !== '' && v.length < +min) return 'short';
+    return '';
+  }
+  function errText(box, code) {
+    var min = box.getAttribute('data-min');
+    return { required: T.err_required, url: T.err_url, number: T.err_number, option: T.err_required,
+             min: (T.err_min || '').replace('{n}', Number(min).toLocaleString()), short: (T.err_short || '').replace('{n}', min) }[code] || T.err_required;
+  }
+  form.addEventListener('input', function (ev) { var b = ev.target.closest('[data-f]'); if (b) setErr(b, ''); });
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault(); m.hidden = true;
+    var fs = cur(), answers = {}, first = null;
+    fs.querySelectorAll('[data-f]').forEach(function (box) {
+      var v = value(box), c = check(box, v);
+      answers[box.getAttribute('data-f')] = v;
+      setErr(box, c ? errText(box, c) : '');
+      if (c && !first) first = box;
+    });
+    if (first) { m.textContent = T.err_fields; m.hidden = false; first.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    var label = btn.textContent; btn.disabled = true; btn.style.opacity = '.7'; btn.textContent = T.working;
+    call('POST', '/api/velmoria/bewerbung', { rolle: sel.value, sprache: document.documentElement.lang, antworten: answers }).then(function (r) {
+      btn.disabled = false; btn.style.opacity = '1'; btn.textContent = label;
+      if (r.ok) { form.hidden = true; done.hidden = false; window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      if (r.status === 401) { needLogin(); return; }
+      var d = r.data || {};
+      if (r.status === 400 && d.fehler) {
+        var f1 = null;
+        Object.keys(d.fehler).forEach(function (k) { var b = fs.querySelector('[data-f="' + k + '"]'); if (b) { setErr(b, errText(b, d.fehler[k])); if (!f1) f1 = b; } });
+        m.textContent = T.err_fields; m.hidden = false; if (f1) f1.scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
+      }
+      m.textContent = r.status === 429 ? (d.grund === 'limit' ? T.err_limit : T.err_recent) : r.status === 0 ? T.err_offline : T.err_generic;
+      m.hidden = false;
+    });
+  });
+})();
