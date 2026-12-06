@@ -1,2 +1,9 @@
 [build]
   publish = "."
+
+# Server-Dateien (PocketBase-Hooks) liegen nur für den Download über GitHub im Repo, nicht auf der Website
+[[redirects]]
+  from = "/server/*"
+  to = "/404.html"
+  status = 404
+  force = true
