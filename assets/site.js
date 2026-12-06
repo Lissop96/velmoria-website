@@ -267,6 +267,104 @@
     });
   }
 
+  /* Profil bearbeiten */
+  function rec(method, body) {
+    var h = { 'Content-Type': 'application/json', Authorization: auth.token };
+    return fetch(API + '/api/collections/users/records/' + encodeURIComponent(auth.record.id), { method: method, headers: h, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.text().then(function (t) { var d = null; try { d = t ? JSON.parse(t) : null; } catch (e) {} return { ok: r.ok, status: r.status, data: d }; }); })
+      .catch(function () { return { ok: false, status: 0, data: null }; });
+  }
+  function fieldErr(r) { return (r.data && r.data.data) || {}; }
+  var mcf = document.getElementById('mc-form');
+  if (mcf && auth) {
+    var mcIn = mcf.querySelector('#p-mcname'), mcb = mcf.querySelector('[data-submit]');
+    mcIn.value = (auth.record && auth.record.minecraft_name) || '';
+    mcf.addEventListener('submit', function (ev) {
+      ev.preventDefault(); msg(mcf, '');
+      var v = mcIn.value.trim();
+      if (!/^[A-Za-z0-9_]{3,16}$/.test(v)) { msg(mcf, T.err_mc); return; }
+      busy(mcb, true, T.save);
+      rec('PATCH', { minecraft_name: v }).then(function (r) {
+        busy(mcb, false, T.save);
+        if (r.ok && r.data) { auth.record = r.data; set(auth); fillUser(); msg(mcf, T.mc_saved, true); return; }
+        msg(mcf, r.status === 0 ? T.err_offline : fieldErr(r).minecraft_name ? T.err_mc : T.err_generic);
+      });
+    });
+  }
+  var emf = document.getElementById('email-form');
+  if (emf && auth) {
+    var emb = emf.querySelector('[data-submit]');
+    emf.addEventListener('submit', function (ev) {
+      ev.preventDefault(); msg(emf, '');
+      var v = emf.querySelector('#p-email').value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) || v === (auth.record || {}).email) { msg(emf, T.err_email); return; }
+      busy(emb, true, T.send_link);
+      api('request-email-change', { newEmail: v }, auth.token).then(function (r) {
+        busy(emb, false, T.send_link);
+        if (r.ok) { msg(emf, T.email_sent, true); emf.querySelector('#p-email').value = ''; return; }
+        msg(emf, r.status === 0 ? T.err_offline : r.status === 400 ? T.err_email : T.err_generic);
+      });
+    });
+  }
+  var pwf = document.getElementById('pw-form');
+  if (pwf && auth) {
+    var pwb = pwf.querySelector('[data-submit]');
+    pwf.addEventListener('submit', function (ev) {
+      ev.preventDefault(); msg(pwf, '');
+      var o = pwf.querySelector('#p-oldpw').value, p1 = pwf.querySelector('#p-pw').value, p2 = pwf.querySelector('#p-pw2').value;
+      if (!o) { msg(pwf, T.err_old_pw); return; }
+      if (p1.length < 8) { msg(pwf, T.err_pw); return; }
+      if (p1 !== p2) { msg(pwf, T.err_pw2); return; }
+      busy(pwb, true, T.save);
+      rec('PATCH', { oldPassword: o, password: p1, passwordConfirm: p2 }).then(function (r) {
+        if (r.ok) { msg(pwf, T.pw_changed, true); clear(); setTimeout(function () { location.href = T.login; }, 2500); return; }
+        busy(pwb, false, T.save);
+        var f = fieldErr(r);
+        msg(pwf, r.status === 0 ? T.err_offline : f.oldPassword ? T.err_old_pw : f.password ? T.err_pw : f.passwordConfirm ? T.err_pw2 : T.err_generic);
+      });
+    });
+  }
+  var delf = document.getElementById('delete-form');
+  if (delf && auth) {
+    var delb = delf.querySelector('[data-submit]');
+    delf.addEventListener('submit', function (ev) {
+      ev.preventDefault(); msg(delf, '');
+      var v = delf.querySelector('#p-confirm').value.trim();
+      if (!v || v.toLowerCase() !== String((auth.record || {}).minecraft_name || '').toLowerCase()) { msg(delf, T.err_danger); return; }
+      busy(delb, true, T.danger_btn);
+      rec('DELETE').then(function (r) {
+        if (r.ok) { clear(); msg(delf, T.deleted, true); setTimeout(function () { location.href = homeUrl(); }, 2000); return; }
+        busy(delb, false, T.danger_btn);
+        msg(delf, r.status === 0 ? T.err_offline : T.err_generic);
+      });
+    });
+  }
+
+  /* Neue E-Mail bestätigen */
+  var ecf = document.getElementById('emailc-form');
+  if (ecf) {
+    var etok = new URLSearchParams(location.search).get('token') || '';
+    var ecb = ecf.querySelector('[data-submit]');
+    if (!etok) { msg(ecf, T.emailc_fail); ecb.disabled = true; ecb.style.opacity = '.5'; }
+    ecf.addEventListener('submit', function (ev) {
+      ev.preventDefault(); msg(ecf, '');
+      var pw = ecf.querySelector('#password').value;
+      if (!pw) { msg(ecf, T.emailc_fail); return; }
+      busy(ecb, true, T.emailc_btn);
+      api('confirm-email-change', { token: etok, password: pw }).then(function (r) {
+        busy(ecb, false, T.emailc_btn);
+        if (r.ok) {
+          clear(); auth = null; showState();
+          msg(ecf, T.emailc_ok, true);
+          ecf.querySelectorAll('div, [data-submit], p:not([data-msg])').forEach(function (e) { e.hidden = true; });
+          document.querySelectorAll('[data-emailc-login]').forEach(function (e) { e.hidden = false; });
+          return;
+        }
+        msg(ecf, r.status === 0 ? T.err_offline : T.emailc_fail);
+      });
+    });
+  }
+
   /* E-Mail bestätigen */
   if (page === 'verify') {
     var tok = new URLSearchParams(location.search).get('token') || '';
