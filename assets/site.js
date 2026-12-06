@@ -166,7 +166,8 @@
       var cta = card.querySelector('[data-rc-cta]');
       if (cta) {
         cta.href = card.getAttribute('data-shop');
-        cta.textContent = !r ? card.getAttribute('data-get') : r === 'Herzog' ? card.getAttribute('data-get-king') : card.getAttribute('data-upgrade');
+        var NEXT = { 'Knappe': 'Ritter', 'Ritter': 'Baron', 'Baron': 'Herzog', 'Herzog': 'König' };
+        cta.textContent = !r ? card.getAttribute('data-get') : card.getAttribute('data-upgrade').replace('{r}', NEXT[r] || '');
         cta.hidden = king;
       }
     });
