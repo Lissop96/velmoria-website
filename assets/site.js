@@ -162,7 +162,7 @@
       chip.textContent = r ? r.toUpperCase() : card.getAttribute('data-none');
       chip.style.background = r ? c[0] : '#EFE7D6'; chip.style.color = r ? c[1] : '#5C5A66';
       var sub = card.querySelector('[data-rc-sub]');
-      sub.textContent = king ? card.getAttribute('data-until').replace('{d}', ku.toLocaleDateString({ de: 'de-CH', en: 'en-GB', it: 'it-CH' }[lang] || 'de-CH', { day: '2-digit', month: '2-digit', year: 'numeric' })) : (r ? card.getAttribute('data-perm') : '');
+      sub.textContent = king ? card.getAttribute('data-until').replace('{d}', ku.toLocaleDateString({ de: 'de-CH', en: 'en-GB', it: 'it-CH', fr: 'fr-CH' }[lang] || 'de-CH', { day: '2-digit', month: '2-digit', year: 'numeric' })) : (r ? card.getAttribute('data-perm') : '');
       var cta = card.querySelector('[data-rc-cta]');
       if (cta) {
         cta.href = card.getAttribute('data-shop');
@@ -426,7 +426,7 @@
   }
   badge();
   var lang = document.documentElement.lang;
-  var fmt = new Intl.NumberFormat({ de: 'de-DE', en: 'en-IE', it: 'it-IT' }[lang] || 'de-DE', { style: 'currency', currency: 'EUR' });
+  var fmt = new Intl.NumberFormat({ de: 'de-DE', en: 'en-IE', it: 'it-IT', fr: 'fr-FR' }[lang] || 'de-DE', { style: 'currency', currency: 'EUR' });
   function isKing(id) { return CAT[id] && CAT[id][2]; }
 
   /* Shop: In den Warenkorb */
