@@ -642,6 +642,7 @@ if (document.querySelector('[data-thanks]')) { try { localStorage.removeItem('ve
     if (t === 'url' && !/^https?:\/\/\S+\.\S+/.test(v)) return 'url';
     if (t === 'number' && (typeof v !== 'number' || isNaN(v))) return 'number';
     if (t === 'number' && min !== '' && v < +min) return 'min';
+    if (t === 'number' && box.getAttribute('data-max') !== '' && v > +box.getAttribute('data-max')) return 'number';
     if ((t === 'textarea' || t === 'text') && min !== '' && v.length < +min) return 'short';
     return '';
   }
