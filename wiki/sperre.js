@@ -12,7 +12,11 @@ function key(){
  var st=null;try{st=localStorage.getItem(LS)}catch(e){}
  return st?imp(b64(st)):Promise.reject('kein Schluessel')}
 window.wikiDecrypt=function(data){return key().then(function(k){var a=b64(data);
- return crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},k,a.slice(12))}).then(function(p){var t=new TextDecoder().decode(p);return geladen().then(function(){return t})})};
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},k,a.slice(12))}).then(function(p){var t=new TextDecoder().decode(p);return geladen().then(function(){aufraeumen(t);return t})})};
 // erst nach dem Laden ausgeben: sonst ignoriert der Browser document.open() und das Wiki landet in der Sperrseite (helle Schrift auf hellem Grund)
 function geladen(){return new Promise(function(r){if(document.readyState==='complete')setTimeout(r,0);else window.addEventListener('load',function(){setTimeout(r,0)})})}
 })();
+
+// Sperrseite vor der Ausgabe neutralisieren, damit ihr dunkler Stil nie auf das Wiki abfärbt
+function aufraeumen(t){try{document.body.removeAttribute('style');var g=document.getElementById('in-arbeit');if(g)g.remove();
+ var m=t.match(/<title>([^<]*)<\/title>/i);if(m){var d=document.createElement('textarea');d.innerHTML=m[1];document.title=d.value}}catch(e){}}
