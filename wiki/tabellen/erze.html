@@ -1,97 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Erze – Velmoria Wiki</title><meta name="description" content="">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../wiki.css"></head>
-<body><header class="top"><a class="logo" href="/"><img src="/assets/logo.webp" alt="" width="40" height="40">Velmoria</a>
-<a class="home" href="../index.html">Wiki</a><input id="q" type="search" placeholder="Suchen …" aria-label="Wiki durchsuchen">
-<a class="dc" href="https://discord.gg/V2V75bUQD">Discord</a></header>
-<div id="hits" hidden></div>
-<div class="wrap"><nav class="side"><b>Erste Schritte</b><a href="../01-erste-schritte/erste-30-minuten.html">Die ersten 30 Minuten</a><a href="../01-erste-schritte/resourcepack.html">Resourcepack</a><a href="../01-erste-schritte/tutorial.html">Tutorial</a><a href="../01-erste-schritte/verbinden.html">Verbinden</a><b>Welten</b><a href="../02-welten/freiwelt.html">Freiwelt</a><a href="../02-welten/hauptwelt.html">Hauptwelt</a><a href="../02-welten/lobby.html">Lobby</a><a href="../02-welten/nether-end.html">Nether &amp; End</a><b>Befehle</b><a href="../03-befehle/alphabetisch.html">Befehle A–Z</a><a href="../03-befehle/nach-thema.html">Befehle nach Thema</a><b>Klassen</b><a href="../04-klassen/assassine.html">Assassine</a><a href="../04-klassen/berserker.html">Berserker</a><a href="../04-klassen/heiler.html">Heiler</a><a href="../04-klassen/krieger.html">Krieger</a><a href="../04-klassen/magier.html">Magier</a><a href="../04-klassen/paladin.html">Paladin</a><a href="../04-klassen/pionier.html">Pionier</a><a href="../04-klassen/uebersicht.html">Klassen – Übersicht</a><a href="../04-klassen/waldlaeufer.html">Waldläufer</a><b>Berufe &amp; Stationen</b><a href="../05-berufe-stationen/abbau-tempo.html">Abbau-Tempo</a><a href="../05-berufe-stationen/amboss.html">Amboss</a><a href="../05-berufe-stationen/berufe.html">Berufe</a><a href="../05-berufe-stationen/braustand.html">Braustand</a><a href="../05-berufe-stationen/brutstaette.html">Brutstätte</a><a href="../05-berufe-stationen/buchbinderei.html">Buchbinderei</a><a href="../05-berufe-stationen/flaechenabbau.html">Flächenabbau</a><a href="../05-berufe-stationen/gerbstand.html">Gerbstand</a><a href="../05-berufe-stationen/holzsaegewerk.html">Holzsägewerk</a><a href="../05-berufe-stationen/kochen.html">Kochen</a><a href="../05-berufe-stationen/kochstelle.html">Kochstelle</a><a href="../05-berufe-stationen/meissel.html">Meissel</a><a href="../05-berufe-stationen/ofen.html">Velmoria-Ofen</a><a href="../05-berufe-stationen/recycler.html">Recycler</a><a href="../05-berufe-stationen/runentisch.html">Runentisch</a><a href="../05-berufe-stationen/spinnrad.html">Spinnrad</a><a href="../05-berufe-stationen/stationen-allgemein.html">Werkstationen – Grundlagen</a><a href="../05-berufe-stationen/werkbank.html">Velmoria-Werkbank</a><a href="../05-berufe-stationen/zaubertisch.html">Zaubertisch</a><b>Materialien</b><a href="../06-materialien/barren-seltenheit.html">Barren, Bretter &amp; Seltenheit</a><a href="../06-materialien/erze-fundorte.html">Erze &amp; Fundorte</a><a href="../06-materialien/tiers.html">Material-Stufen (Tiers T1–T10)</a><b>Crafting</b><a href="../07-crafting/pve-pvp-ruestungsarten.html">PvE/PvP &amp; Rüstungsarten</a><a href="../07-crafting/qualitaet.html">Qualität</a><a href="../07-crafting/seltenheiten.html">Seltenheiten</a><a href="../07-crafting/velmorisch.html">Velmorisch geschmiedet</a><a href="../07-crafting/zufallswerte.html">Zufallswerte &amp; Würfe</a><b>Kampf &amp; Werte</b><a href="../08-kampf/fernkampf-nahkampf.html">Fern- und Nahkampf</a><a href="../08-kampf/krit.html">Kritische Treffer</a><a href="../08-kampf/lebenspunkte.html">Lebenspunkte</a><a href="../08-kampf/pve-pvp.html">PvE &amp; PvP</a><a href="../08-kampf/schaden-und-schutz.html">Schaden &amp; Schutz</a><a href="../08-kampf/statuswerte.html">Statuswerte</a><a href="../08-kampf/treffer-anzeige.html">Treffer-Anzeige</a><b>Verbessern</b><a href="../09-verbessern/aufwerten.html">Aufwerten</a><a href="../09-verbessern/buecher.html">Bücher</a><a href="../09-verbessern/elytra.html">Elytra im Brustpanzer</a><a href="../09-verbessern/relikte.html">Titanen-Relikte</a><a href="../09-verbessern/runen-steine.html">Runen &amp; Steine</a><a href="../09-verbessern/verzaubern.html">Verzaubern</a><b>Sets</b><a href="../10-sets/sets.html">Sets</a><b>Pets</b><a href="../11-pets/pets.html">Pets</a><b>Kisten &amp; Booster</b><a href="../12-kisten-booster/booster.html">Booster &amp; Vouchers</a><a href="../12-kisten-booster/kisten.html">Loot-Kisten</a><a href="../12-kisten-booster/postfach.html">Postfach</a><b>Mobs &amp; Bosse</b><a href="../13-mobs-bosse/bosse.html">Bosse</a><a href="../13-mobs-bosse/monstergebiete.html">Monstergebiete</a><a href="../13-mobs-bosse/titanen.html">Aufstieg der Titanen</a><b>Meilensteine</b><a href="../14-meilensteine/meilensteine.html">Meilensteine</a><b>Alltag</b><a href="../15-alltag/events.html">Eventkalender</a><a href="../15-alltag/graeber.html">Gräber</a><a href="../15-alltag/gruppe.html">Gruppe</a><a href="../15-alltag/hud.html">HUD (Anzeige)</a><a href="../15-alltag/kompass.html">Kompass (Hauptmenü)</a><a href="../15-alltag/mmo-truhen.html">MMO-Truhen</a><a href="../15-alltag/rucksack-endertruhe.html">Rucksack &amp; Endertruhe</a><a href="../15-alltag/tab-liste.html">TAB-Liste (Spielerliste)</a><a href="../15-alltag/teleport-punkte.html">Teleport-Punkte</a><b>Claims &amp; Gilden</b><a href="../16-claims-gilden/freiwelt-claims.html">Claims in der Freiwelt</a><a href="../16-claims-gilden/gilden.html">Gilden</a><a href="../16-claims-gilden/grundstuecke.html">Grundstücke</a><a href="../16-claims-gilden/warps.html">Warps</a><b>Ränge &amp; Shop</b><a href="../17-raenge-shop/raenge.html">Ränge &amp; Shop</a><b>Regeln &amp; FAQ</b><a href="../18-regeln-faq/faq.html">Häufige Fragen (FAQ)</a><a href="../18-regeln-faq/kontakt.html">Kontakt &amp; Melden</a><a href="../18-regeln-faq/regeln.html">Serverregeln</a><b>Changelog</b><a href="../19-changelog/changelog.html">Changelog</a><b>Tabellen</b><a href="../tabellen/befehle-spieler.html">Alle Spieler-Befehle</a><a href="../tabellen/berufe.html">Berufe (Tabelle)</a><a href="../tabellen/erze.html" class=on>Erze</a><a href="../tabellen/kisten.html">Kisten (Tabelle)</a><a href="../tabellen/meilensteine.html">Meilensteine (Tabelle)</a><a href="../tabellen/meissel.html">Meissel-Umwandlungen</a><a href="../tabellen/pets.html">Pets (Tabelle)</a><a href="../tabellen/sets.html">Sets (Tabelle)</a><a href="../tabellen/stationen.html">Stationen (Tabelle)</a><a href="../tabellen/statuswerte.html">Statuswerte</a><a href="../tabellen/tiers.html">Material-Tiers</a><a href="../tabellen/vouchers.html">Vouchers</a><a href="../tabellen/runen.html">runen</a></nav><main><!-- ERZEUGT von wiki-build.sh – nicht von Hand ändern. Quelle: mines.yml -->
-<h1 id="erz-vorlagen-der-minen">Erz-Vorlagen der Minen</h1>
-<p><em>Stand: 08.12.2026</em></p>
-<table>
-<thead>
-<tr>
-<th>Vorlage</th>
-<th>Block</th>
-<th>gibt</th>
-<th>Mindest-Spitzhacke</th>
-<th>Höhe (in der Mine)</th>
-<th>XP</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>eisen</td>
-<td>IRON_ORE</td>
-<td>RAW_IRON</td>
-<td>STONE</td>
-<td>0–100</td>
-<td>8</td>
-</tr>
-<tr>
-<td>gold</td>
-<td>GOLD_ORE</td>
-<td>RAW_GOLD</td>
-<td>IRON</td>
-<td>0–50</td>
-<td>12</td>
-</tr>
-<tr>
-<td>diamant</td>
-<td>DIAMOND_ORE</td>
-<td>DIAMOND</td>
-<td>GOLD</td>
-<td>0–25</td>
-<td>25</td>
-</tr>
-<tr>
-<td>antiker_schutt</td>
-<td>ANCIENT_DEBRIS</td>
-<td>ANCIENT_DEBRIS</td>
-<td>DIAMOND</td>
-<td>0–15</td>
-<td>50</td>
-</tr>
-<tr>
-<td>kohle</td>
-<td>COAL_ORE</td>
-<td>COAL</td>
-<td>WOOD</td>
-<td>0–100</td>
-<td>5</td>
-</tr>
-<tr>
-<td>lapis</td>
-<td>LAPIS_ORE</td>
-<td>LAPIS_LAZULI</td>
-<td>STONE</td>
-<td>0–60</td>
-<td>10</td>
-</tr>
-<tr>
-<td>quarz</td>
-<td>NETHER_QUARTZ_ORE</td>
-<td>QUARTZ</td>
-<td>WOOD</td>
-<td>0–100</td>
-<td>6</td>
-</tr>
-<tr>
-<td>bruchstein</td>
-<td>COBBLESTONE</td>
-<td>velmoria:bruchstein</td>
-<td>WOOD</td>
-<td>0–100</td>
-<td>2</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>Fundorte auf der Karte: <span class="offen">(folgt)</span> – die Spielwelt (R500) wird noch gebaut. T6–T10 haben noch keine Erz-Quelle. <span class="offen">(folgt)</span></p>
-</blockquote></main></div>
-<footer>Velmoria Wiki · <a href="/">velmoria.me</a></footer>
-<script>window.WIKI_ROOT="../";</script><script src="../suche.js"></script></body></html>
+<meta name="robots" content="noindex"><title>Velmoria Wiki – in Arbeit</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png"></head>
+<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1b1730;color:#E6E1F5;font-family:system-ui,sans-serif;text-align:center">
+<!-- velmoria-wiki-gesperrt -->
+<main id="in-arbeit" style="max-width:520px;padding:32px;visibility:hidden">
+<img src="/assets/logo.webp" alt="Velmoria" style="max-width:220px;width:60%;margin-bottom:24px">
+<h1 style="margin:0 0 12px">Das Wiki ist noch in Arbeit</h1>
+<p style="font-size:17px;line-height:1.5;margin:0 0 24px">Wir schreiben gerade alles für dich auf. Schau bald wieder vorbei!</p>
+<a href="/" style="display:inline-block;padding:12px 22px;border-radius:10px;background:#E6B84A;color:#2B2A3A;font-weight:700;text-decoration:none">Zur Startseite</a>
+</main>
+<script type="application/octet-stream" id="wiki-daten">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</script>
+<script src="/wiki/sperre.js"></script>
+<script>
+wikiDecrypt(document.getElementById('wiki-daten').textContent).then(function(html){document.open();document.write(html);document.close()})
+ .catch(function(){document.getElementById('in-arbeit').style.visibility='visible'});
+</script>
+</body></html>
