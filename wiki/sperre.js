@@ -12,5 +12,7 @@ function key(){
  var st=null;try{st=localStorage.getItem(LS)}catch(e){}
  return st?imp(b64(st)):Promise.reject('kein Schluessel')}
 window.wikiDecrypt=function(data){return key().then(function(k){var a=b64(data);
- return crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},k,a.slice(12))}).then(function(p){return new TextDecoder().decode(p)})};
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},k,a.slice(12))}).then(function(p){var t=new TextDecoder().decode(p);return geladen().then(function(){return t})})};
+// erst nach dem Laden ausgeben: sonst ignoriert der Browser document.open() und das Wiki landet in der Sperrseite (helle Schrift auf hellem Grund)
+function geladen(){return new Promise(function(r){if(document.readyState==='complete')setTimeout(r,0);else window.addEventListener('load',function(){setTimeout(r,0)})})}
 })();
