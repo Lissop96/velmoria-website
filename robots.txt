@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-Disallow: /wiki/
-Sitemap: https://velmoria.me/sitemap.xml
+Disallow: /
