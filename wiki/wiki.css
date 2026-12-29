@@ -16,3 +16,6 @@ code{background:#F3E8CC;padding:1px 5px;border-radius:6px}.offen{color:#8A8070;f
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.grid a{display:block;padding:14px;border:1px solid #E6D7B5;border-radius:14px;text-decoration:none;background:#FBF6EA}
 footer{text-align:center;padding:24px;color:#6B6455;font-size:14px}
 @media(max-width:800px){.wrap{flex-direction:column}.side{position:static;max-height:none}main{padding:18px}#q{min-width:0;width:40%}}
+/* Auftrag 75: Tipp-Kästen (> **Tipp:** …) */
+blockquote{margin:16px 0;padding:12px 16px;background:#FFF6DC;border-left:4px solid #C9962B;border-radius:8px;color:#3B2E12}
+blockquote p{margin:0}
