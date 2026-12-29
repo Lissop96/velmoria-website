@@ -485,7 +485,7 @@
       var pr = document.createElement('span'); pr.style.cssText = 'font-weight:800;font-size:18px;white-space:nowrap'; pr.textContent = fmt.format(p[1]);
       var rm = document.createElement('button'); rm.type = 'button'; rm.textContent = T.remove;
       rm.style.cssText = 'border:0;background:none;color:#9E1B1F;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;min-height:44px;padding:0 4px';
-      rm.addEventListener('click', function () { save(load().filter(function (x) { return x !== id; })); render(); });
+      rm.addEventListener('click', function () { save(load().filter(function (x) { return x !== id; })); render(); if (window.VM_COUPON_RESET) window.VM_COUPON_RESET(true); });
       row.appendChild(dot); row.appendChild(info); row.appendChild(pr); row.appendChild(rm);
       list.appendChild(row);
     });
@@ -517,21 +517,76 @@
       return post(HL + '/accounts/' + TOKEN + '/baskets/' + ident + '/packages', body);
     });
   }
+  /* Rabattcode (Auftrag 77): Korb mit Paketen anlegen, Code über die Headless API anhängen, Preis mit Rabatt zeigen.
+     Nur 1 Code pro Bestellung. Der private Tebex-Schlüssel kommt nie auf die Website. */
+  var cpIn = form.querySelector('#coupon-code'), cpBtn = form.querySelector('[data-coupon-btn]'), cpMsg = form.querySelector('[data-coupon-msg]');
+  var oldTot = document.querySelector('[data-cart-old]'), totEl = document.querySelector('[data-cart-total]');
+  var cp = null;   // {code, ident, name, items, total, base}
+  function cpSay(t, good) { if (!cpMsg) return; cpMsg.textContent = t || ''; cpMsg.hidden = !t; cpMsg.style.color = good ? '#27500A' : '#9E1B1F'; }
+  function sameItems(a, b) { return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); }
+  function newBasket(name, items) {
+    var base = location.origin, basket;
+    return post(HL + '/accounts/' + TOKEN + '/baskets', { username: name, complete_url: base + T.thanks, cancel_url: base + T.cart, complete_auto_redirect: true })
+      .then(function (r) {
+        if (!r.ok || !r.data.data) throw r;
+        basket = r.data.data;
+        return items.reduce(function (p, id) { return p.then(function () { return addPkg(basket.ident, id).then(function (x) { if (!x.ok) throw x; return x; }); }); }, Promise.resolve());
+      })
+      .then(function () { return basket; });
+  }
+  function cpReset(changed) {
+    if (!cp) return;
+    cp = null;
+    if (cpIn) { cpIn.disabled = false; }
+    if (cpBtn) cpBtn.textContent = T.coupon_apply;
+    if (oldTot) oldTot.hidden = true;
+    render();
+    cpSay(changed ? T.coupon_changed : '');
+  }
+  window.VM_COUPON_RESET = cpReset;
+  if (cpBtn) cpBtn.addEventListener('click', function () {
+    if (cp) { cpReset(false); if (cpIn) { cpIn.value = ''; cpIn.focus(); } return; }
+    var code = (cpIn.value || '').trim().toUpperCase().replace(/\s+/g, '');
+    if (!code) { cpIn.focus(); return; }
+    var name = mc.value.trim(), items = load();
+    if (!items.length) return;
+    if (!/^[A-Za-z0-9_]{3,16}$/.test(name)) { cpSay(T.coupon_need_mc); mc.focus(); return; }
+    cpBtn.disabled = true; cpSay(T.working, true);
+    newBasket(name, items)
+      .then(function (b) {
+        return post(HL + '/accounts/' + TOKEN + '/baskets/' + b.ident + '/coupons', { coupon_code: code }).then(function (r) {
+          if (!r.ok) throw { coupon: true };
+          return fetch(HL + '/accounts/' + TOKEN + '/baskets/' + b.ident).then(function (x) { return x.json(); });
+        });
+      })
+      .then(function (d) {
+        var b = d && d.data;
+        if (!b || !b.coupons || b.coupons.length !== 1) throw { coupon: true };
+        var base = items.reduce(function (a, id) { return a + CAT[id][1]; }, 0);
+        cp = { code: code, ident: b.ident, name: mc.value.trim(), items: items.slice(), total: +b.total_price, base: base };
+        cpIn.value = code; cpIn.disabled = true; cpBtn.textContent = T.coupon_remove;
+        if (oldTot) { oldTot.textContent = fmt.format(base); oldTot.hidden = !(cp.total < base); }
+        totEl.textContent = fmt.format(cp.total);
+        cpSay(T.coupon_ok + (cp.total < base ? ' · ' + T.coupon_save + ' ' + fmt.format(base - cp.total) : ''), true);
+      })
+      .catch(function (r) { cpSay(r && r.coupon ? T.coupon_bad : T.err_checkout + (why(r) ? ' (' + why(r) + ')' : '')); })
+      .then(function () { cpBtn.disabled = false; });
+  });
+  if (cpIn) cpIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); cpBtn.click(); } });
+  mc.addEventListener('input', function () { if (cp && mc.value.trim() !== cp.name) cpReset(true); });
+
   form.addEventListener('submit', function (ev) {
     ev.preventDefault(); err('');
     var name = mc.value.trim(), items = load();
     if (!items.length) return;
     if (!/^[A-Za-z0-9_]{3,16}$/.test(name)) { err(T.err_mc); mc.focus(); return; }
+    if (cp && (!sameItems(cp.items, items) || cp.name !== name)) { cpReset(true); return; }
+    if (!cp && cpIn && cpIn.value.trim()) { cpBtn.click(); return; }   // Code eingetippt, aber nicht eingelöst → erst einlösen
     btn.disabled = true; btn.textContent = T.working;
     var base = location.origin, basket;
-    post(HL + '/accounts/' + TOKEN + '/baskets', { username: name, complete_url: base + T.thanks, cancel_url: base + T.cart, complete_auto_redirect: true })
-      .then(function (r) {
-        if (!r.ok || !r.data.data) throw r;
-        basket = r.data.data;
-        return items.reduce(function (p, id) { return p.then(function (last) { return addPkg(basket.ident, id).then(function (x) { if (!x.ok) throw x; return x; }); }); }, Promise.resolve());
-      })
-      .then(function (last) {
-        if (last && last.data && last.data.data) basket = last.data.data;
+    (cp ? Promise.resolve({ ident: cp.ident }) : newBasket(name, items))
+      .then(function (b) {
+        basket = b;
         var code = cc.value.trim();
         if (!code) return null;
         try { localStorage.setItem('velmoria-creator-code', code); } catch (e) {}
